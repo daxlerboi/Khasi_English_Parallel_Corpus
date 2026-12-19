@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite the repository and acknowledge Tatoeba as the upstream source."
+title: "Khasi-English Parallel Corpus"
+version: "0.2.0-candidate"
+date-released: "2026-12-19"
+authors:
+  - family-names: Nongrum
+    given-names: Iakitbok
+    alias: daxler boi
+repository-code: "https://github.com/daxlerboi/Khasi_English_Parallel_Corpus"
