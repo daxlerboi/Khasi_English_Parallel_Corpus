@@ -1,0 +1,9 @@
+{
+  "status": "not_run",
+  "records_checked": 0,
+  "errors": [],
+  "warnings": [
+    "No parallel sentence pairs have been collected yet.",
+    "Source rights and dataset redistribution terms must be established before public data release."
+  ]
+}
