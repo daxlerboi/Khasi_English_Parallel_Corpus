@@ -5,126 +5,108 @@ language:
 license: other
 task_categories:
   - translation
-  - text-generation
-pretty_name: Khasi-English Parallel Corpus
+pretty_name: Khasi–English Parallel Corpus
+configs:
+  - config_name: tatoeba_candidates
+    data_files:
+      - split: candidates
+        path: data/processed/tatoeba_candidates.jsonl
 ---
 
-# Khasi-English Parallel Corpus
+# Khasi–English Parallel Corpus
 
-A provenance-first project to build a reusable Khasi–English parallel corpus for machine translation, low-resource NLP, linguistic research, and language preservation.
+A provenance-first Khasi–English parallel data resource for machine translation research, low-resource NLP, language technology and language preservation.
 
-**Created and maintained by:** Iakitbok Nongrum (daxler boi).
+**Creator and maintainer:** Iakitbok Nongrum (daxler boi).
 
-**Current status: infrastructure initialized; no verified parallel sentence pairs have yet been deposited.** The repository intentionally does not contain fabricated examples or claim a dataset size that has not been collected.
+## Current release status
 
-## Project creator
+**Candidate release — not human-verified.**
 
-**Iakitbok Nongrum**, known as **daxler boi**, is the creator of this project. The project is an independent effort focused on building carefully sourced Khasi–English language data for research, language technology, and preservation.
+This repository now contains **2,481 Tatoeba-linked Khasi–English candidate sentence pairs** in:
 
-## Principles
+data/processed/tatoeba_candidates.jsonl
 
-- Accuracy and traceability take priority over corpus size.
-- Standard written Khasi is the initial target variety.
-- Pnar, War, Lyngngam and other varieties must be separately labelled and must not be silently mixed into standard Khasi.
-- Original source material is retained separately from normalized or reviewed data.
-- Public accessibility does not imply permission to redistribute.
-- AI-assisted translations are never represented as human-verified.
-- Dataset licensing is not assigned until the rights for every included source are established.
+These pairs are genuine records joined through Tatoeba translation-link IDs. They are not AI-generated. All records remain marked pending; no pair is represented as independently human-reviewed by this project.
 
-## Repository layout
+## Dataset snapshot
 
-- `data/raw/`: immutable source extracts or original submissions, subject to rights.
-- `data/processed/`: normalized and aligned records.
-- `data/reviewed/`: records that have completed the human review workflow.
-- `data/samples/`: small, clearly labelled examples for schema/testing only.
-- `splits/`: source-aware train, validation and test files.
-- `metadata/`: source, contributor and quality metadata.
-- `scripts/`: reproducible validation and preparation utilities.
-- `docs/`: collection, annotation, rights and evaluation policies.
+| Measure | Count |
+|---|---:|
+| Candidate Khasi–English pairs written | 2,481 |
+| Tatoeba translation links processed | 2,490 |
+| Distinct linked Khasi sentence IDs matched | 2,435 |
+| Distinct linked English sentence IDs matched | 1,679 |
+| Links with missing Khasi sentence records | 0 |
+| Links with missing English sentence records | 9 |
+| Exact duplicate text pairs skipped by importer | 0 |
+| Human-reviewed records in this project | 0 |
 
-## Record schema
+The counts describe the import run, not translation accuracy or linguistic quality. A single sentence can participate in more than one translation link.
 
-Each JSONL record is one aligned sentence pair. Required fields:
+## Files and loading
 
-| Field | Meaning |
-|---|---|
-| id | Stable unique identifier, e.g. KHEN_000001 |
-| khasi | Khasi sentence, preserved in Unicode |
-| english | Aligned English translation |
-| domain | Topic/domain label |
-| variety | Language variety; initially standard_khasi |
-| source_id | Identifier in metadata/sources.csv |
-| source_type | Original contribution, licensed publication, etc. |
-| translator_id | Contributor identifier, if known and consented |
-| reviewer_id | Human reviewer identifier, if review occurred |
-| translation_method | human, ai_assisted, or other documented method |
-| verification_status | pending, ai_assisted, human_reviewed, rejected |
-| license | Rights applicable to this record/source; blank if unresolved |
-| notes | Context or review notes |
+The candidate file is JSON Lines (one UTF-8 JSON object per line).
 
-See [collection guidelines](docs/collection_guidelines.md), [annotation guidelines](docs/annotation_guidelines.md), and [data schema](docs/data_schema.md).
+Python loading example:
 
-## Getting started
+    from datasets import load_dataset
 
-Requires Python 3.10+.
+    dataset = load_dataset(
+        "json",
+        data_files={"candidates": "data/processed/tatoeba_candidates.jsonl"},
+        split="candidates",
+    )
+    print(dataset[0])
 
-```bash
-python -m pip install -r requirements.txt
-python scripts/validate.py --input data/processed/corpus.jsonl
-python -m unittest discover -s tests -v
-```
+Each record includes a stable corpus ID, Khasi and English text, Tatoeba sentence IDs and URLs, original contributor usernames for both sides, source ID, source type, translation method, pending verification status and provenance notes.
 
-The repository currently contains no corpus pairs, so validation of an empty corpus reports zero records. Add records only when provenance and reuse permissions are documented.
+The translator_id and reviewer_id fields are not used to claim that Tatoeba contributors joined this project. Contributor usernames are preserved in separate attribution fields.
 
-## Prepare a release candidate
+## Source and attribution
 
-After reviewed, rights-cleared records have been added to `data/reviewed/corpus.jsonl`, run:
+The current candidate set was assembled from Tatoeba's per-language sentence exports and Khasi–English translation links.
 
-```bash
-python scripts/run_pipeline.py
-```
+- Tatoeba: https://tatoeba.org/
+- Downloads: https://tatoeba.org/en/downloads
+- Terms of use: https://tatoeba.org/en/terms_of_use
+- Attribution FAQ: https://en.wiki.tatoeba.org/articles/show/faq
 
-The pipeline validates the reviewed records, selects only human-reviewed and rights-labelled pairs, creates source-separated train/validation/test splits, checks leakage, refreshes statistics, and writes a release manifest. At least three independent source IDs are required for three-way evaluation splits. See [release workflow](docs/release_workflow.md).
+Tatoeba's text exports are generally distributed under CC BY 2.0 FR, while some sentences may be available under CC0 1.0. The imported detailed exports used here do not establish a separately verified licence for every sentence. Therefore, source-level rights reconciliation remains pending. Individual usernames and sentence URLs are retained; do not assume this repository grants a single blanket licence over all records.
 
-This command does not scrape, translate, invent data, or publish to Hugging Face. Publishing remains a separate, human-approved step.
+See docs/tatoeba_attribution_and_licensing.md and metadata/sources.csv.
 
-## Hugging Face Datasets
+## Quality and limitations
 
-After a reviewed release has been prepared, JSONL files can be loaded with:
+- Translation links indicate a community-provided relationship; they do not guarantee that the Khasi wording is natural, current, dialectally appropriate or semantically exact.
+- No independent Khasi linguistic review has yet been completed.
+- The initial importer labels variety as other rather than assuming all entries are standard Khasi.
+- Nine English sentence IDs referenced by the link export were not found in the English detailed export and were excluded.
+- The present candidate set comes from one source family. It must not be treated as an independent multi-source evaluation benchmark.
+- No train/validation/test splits are published at this stage.
 
-```python
-from datasets import load_dataset
+## Verification workflow
 
-dataset = load_dataset(
-    "json",
-    data_files="splits/train.jsonl",
-    split="train",
-)
-```
+1. Resolve sentence-level rights and attribution.
+2. Have fluent Khasi reviewers check spelling, grammar, naturalness and meaning.
+3. Record reviewer identity only with consent and document review decisions.
+4. Deduplicate and validate records.
+5. Create source-aware evaluation splits only when enough independent sources and reviewed examples exist.
 
-Do not publish a dataset card claiming a distributable license until source-level rights have been reviewed. The `license: other` metadata above is deliberately non-permissive and does not grant reuse rights.
+Until then, all Tatoeba records remain candidates, not approved training or benchmark data.
 
-## Contribution workflow
+## Reproducibility
 
-1. Register the source in `metadata/sources.csv`.
-2. Confirm the source's owner, URL, license/permission and permitted redistribution.
-3. Assign a unique source ID.
-4. Add sentence pairs to the appropriate raw/processed file.
-5. Set verification status honestly; new entries should be `pending`.
-6. Have a fluent Khasi reviewer assess spelling, grammar, naturalness and translation equivalence.
-7. Run validation and duplicate detection.
-8. Keep test data source-separated from training data.
+The initial pair-generation script is maintained in the companion repository:
+https://github.com/daxlerboi/Khasi-Tatoeba-Data
 
-Do not submit personal data or identifiable information without informed consent.
-
-## Current corpus status
-
-See [dataset statistics](metadata/dataset_statistics.json) and [quality report](metadata/quality_report.json). Counts are generated from repository data; they are not estimates. External candidate datasets are not imported unless their provenance and redistribution rights are verified.
+The raw exports and research notes are maintained separately:
+https://github.com/daxlerboi/Khasi-Tatoeba-Research
 
 ## Citation
 
-A formal citation will be added after a stable dataset release with documented contributors, source rights, version and release date. Until then, cite the repository as a project infrastructure repository, not as a completed corpus.
+Please cite the repository and identify Tatoeba as the upstream source. A versioned citation is provided in CITATION.cff.
 
-## License and rights
+## Licensing
 
-No blanket data license is granted by this repository at this stage. Individual sources may have different terms. See [source policy](docs/source_policy.md). Code and documentation licensing should be decided separately from the rights to corpus text.
+Hugging Face metadata uses license: other because the candidate set has not yet completed sentence-level licence reconciliation. This is not a grant of a new blanket licence. See docs/tatoeba_attribution_and_licensing.md.
