@@ -1,0 +1,13 @@
+{
+  "dataset_name": "Khasi-English Parallel Corpus",
+  "version": "0.1.0",
+  "status": "infrastructure_only",
+  "total_pairs": 0,
+  "human_reviewed": 0,
+  "ai_assisted": 0,
+  "pending": 0,
+  "rejected": 0,
+  "varieties": {},
+  "domains": {},
+  "generated_by": "scripts/generate_statistics.py"
+}
