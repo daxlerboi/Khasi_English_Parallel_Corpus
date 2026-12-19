@@ -1,9 +1,18 @@
 {
-  "status": "not_run",
-  "records_checked": 0,
-  "errors": [],
+  "status": "candidate_only",
+  "records_checked": 2481,
+  "source": "Tatoeba",
+  "linguistic_review_completed": false,
+  "rights_review_completed": false,
+  "human_reviewed_records": 0,
+  "pending_records": 2481,
+  "missing_khasi_sentence_ids": 0,
+  "missing_english_sentence_ids": 9,
+  "duplicate_text_pairs_skipped": 0,
   "warnings": [
-    "No parallel sentence pairs have been collected yet.",
-    "Source rights and dataset redistribution terms must be established before public data release."
+    "Translation-link existence does not certify translation quality.",
+    "Sentence-level CC BY 2.0 FR versus CC0 1.0 status has not been reconciled.",
+    "Only one upstream source family is represented.",
+    "No train, validation or test splits are published."
   ]
 }
