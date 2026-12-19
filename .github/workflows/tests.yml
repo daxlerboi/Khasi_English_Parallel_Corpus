@@ -23,3 +23,6 @@ jobs:
           python scripts/validate.py --input splits/train.jsonl
           python scripts/validate.py --input splits/validation.jsonl
           python scripts/validate.py --input splits/test.jsonl
+
+      - name: Check split leakage
+        run: python scripts/check_split_leakage.py
