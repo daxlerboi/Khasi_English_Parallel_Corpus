@@ -50,6 +50,22 @@ def load_source_ids(path=None):
         return {row.get("source_id", "").strip() for row in csv.DictReader(handle) if row.get("source_id", "").strip()}
 
 
+def load_approved_source_ids(path=None):
+    """Only source rows explicitly marked approved_for_redistribution are eligible."""
+    path = path or ROOT / "metadata" / "sources.csv"
+    if not Path(path).exists():
+        return set()
+    with Path(path).open("r", encoding="utf-8-sig", newline="") as handle:
+        return {
+            row.get("source_id", "").strip()
+            for row in csv.DictReader(handle)
+            if row.get("source_id", "").strip()
+            and row.get("rights_status", "").strip() == "approved_for_redistribution"
+            and row.get("permission_evidence", "").strip()
+            and row.get("license", "").strip()
+        }
+
+
 def norm(text):
     return unicodedata.normalize("NFC", text).strip()
 
