@@ -22,8 +22,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="data/reviewed/corpus.jsonl")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--allow-small-source-count", action="store_true",
-                        help="Allow fewer than three source groups (not recommended for research evaluation).")
     args = parser.parse_args()
 
     # Validate the reviewed source before producing any release artifacts.
@@ -47,12 +45,11 @@ def main():
         )
 
     source_ids = {row["source_id"] for row in rows}
-    if len(source_ids) < 3 and not args.allow_small_source_count:
+    if len(source_ids) < 3:
         raise SystemExit(
             f"STOP: release candidate has {len(rows)} eligible pairs from {len(source_ids)} "
-            "source group(s). At least 3 independent source groups are required for "
-            "train/validation/test separation. Use --allow-small-source-count only "
-            "for a clearly labelled provisional release."
+            "source group(s). At least 3 independent source groups are required "
+            "for train/validation/test separation."
         )
 
     run("Create source-separated splits", [
