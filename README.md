@@ -68,6 +68,8 @@ python -m pip install -r requirements.txt
 python scripts/validate.py --input data/processed/corpus.jsonl
 python scripts/prepare_dataset.py --input data/reviewed/corpus.jsonl
 python scripts/generate_statistics.py
+python scripts/check_split_leakage.py
+python -m unittest discover -s tests -v
 ```
 
 The repository currently contains no corpus pairs, so validation of an empty corpus reports zero records. Add records only when provenance and reuse permissions are documented.
@@ -103,7 +105,7 @@ Do not submit personal data or identifiable information without informed consent
 
 ## Current corpus status
 
-See [dataset statistics](metadata/dataset_statistics.json) and [quality report](metadata/quality_report.json). Counts are generated from repository data; they are not estimates.
+See [dataset statistics](metadata/dataset_statistics.json) and [quality report](metadata/quality_report.json). Counts are generated from repository data; they are not estimates. One external candidate is registered in the source inventory, but its underlying redistribution rights have not been independently established and none of its rows have been imported.
 
 ## Citation
 
