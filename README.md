@@ -13,7 +13,13 @@ pretty_name: Khasi-English Parallel Corpus
 
 A provenance-first project to build a reusable Khasi–English parallel corpus for machine translation, low-resource NLP, linguistic research, and language preservation.
 
+**Created and maintained by:** Iakitbok Nongrum (daxler boi).
+
 **Current status: infrastructure initialized; no verified parallel sentence pairs have yet been deposited.** The repository intentionally does not contain fabricated examples or claim a dataset size that has not been collected.
+
+## Project creator
+
+**Iakitbok Nongrum**, known as **daxler boi**, is the creator of this project. The project is an independent effort focused on building carefully sourced Khasi–English language data for research, language technology, and preservation.
 
 ## Principles
 
