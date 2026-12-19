@@ -6,7 +6,6 @@ license: other
 task_categories:
   - translation
   - text-generation
-  - text2text-generation
 pretty_name: Khasi-English Parallel Corpus
 ---
 
@@ -57,7 +56,7 @@ Each JSONL record is one aligned sentence pair. Required fields:
 | license | Rights applicable to this record/source; blank if unresolved |
 | notes | Context or review notes |
 
-See [collection guidelines](docs/collection_guidelines.md) and [annotation guidelines](docs/annotation_guidelines.md).
+See [collection guidelines](docs/collection_guidelines.md), [annotation guidelines](docs/annotation_guidelines.md), and [data schema](docs/data_schema.md).
 
 ## Getting started
 
@@ -66,17 +65,26 @@ Requires Python 3.10+.
 ```bash
 python -m pip install -r requirements.txt
 python scripts/validate.py --input data/processed/corpus.jsonl
-python scripts/prepare_dataset.py --input data/reviewed/corpus.jsonl
-python scripts/generate_statistics.py
-python scripts/check_split_leakage.py
 python -m unittest discover -s tests -v
 ```
 
 The repository currently contains no corpus pairs, so validation of an empty corpus reports zero records. Add records only when provenance and reuse permissions are documented.
 
+## Prepare a release candidate
+
+After reviewed, rights-cleared records have been added to `data/reviewed/corpus.jsonl`, run:
+
+```bash
+python scripts/run_pipeline.py
+```
+
+The pipeline validates the reviewed records, selects only human-reviewed and rights-labelled pairs, creates source-separated train/validation/test splits, checks leakage, refreshes statistics, and writes a release manifest. At least three independent source IDs are required for three-way evaluation splits. See [release workflow](docs/release_workflow.md).
+
+This command does not scrape, translate, invent data, or publish to Hugging Face. Publishing remains a separate, human-approved step.
+
 ## Hugging Face Datasets
 
-After adding data, a JSONL file can be loaded with:
+After a reviewed release has been prepared, JSONL files can be loaded with:
 
 ```python
 from datasets import load_dataset
@@ -105,7 +113,7 @@ Do not submit personal data or identifiable information without informed consent
 
 ## Current corpus status
 
-See [dataset statistics](metadata/dataset_statistics.json) and [quality report](metadata/quality_report.json). Counts are generated from repository data; they are not estimates. One external candidate is registered in the source inventory, but its underlying redistribution rights have not been independently established and none of its rows have been imported.
+See [dataset statistics](metadata/dataset_statistics.json) and [quality report](metadata/quality_report.json). Counts are generated from repository data; they are not estimates. External candidate datasets are not imported unless their provenance and redistribution rights are verified.
 
 ## Citation
 
