@@ -34,6 +34,6 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--input",default=str(ROOT/"data/processed/corpus.jsonl")); ap.add_argument("--allow-unregistered-sources",action="store_true"); ap.add_argument("--report",default=str(ROOT/"metadata/quality_report.json")); a=ap.parse_args()
     rows,errors,warnings=validate(a.input,not a.allow_unregistered_sources)
     report={"status":"failed" if errors else ("passed_with_warnings" if warnings else "passed"),"records_checked":len(rows),"errors":errors,"warnings":warnings}
-    Path(a.report).parent.mkdir(parents=True,exist_ok=True); Path(a.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    Path(a.report).parent.mkdir(parents=True,exist_ok=True); Path(a.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2)); return 1 if errors else 0
 if __name__=="__main__": sys.exit(main())
