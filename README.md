@@ -17,7 +17,7 @@ configs:
 
 A provenance-first Khasi–English parallel data resource for machine translation research, low-resource NLP, language technology and language preservation.
 
-**Creator and maintainer:** Iakitbok Nongrum (daxler boi).
+**Creator and maintainer:** Iakitbok Nongrum (daxlerboi).
 
 ## Current release status
 
